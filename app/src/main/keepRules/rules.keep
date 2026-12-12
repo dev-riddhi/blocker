@@ -1,0 +1,21 @@
+# Keep JNI native engine methods and class
+-keep class com.webapp.riddhiramansarkar.com.AdBlockEngine { *; }
+-keepclassmembers class com.webapp.riddhiramansarkar.com.AdBlockEngine { *; }
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+# Keep Room database, entity classes, and DAOs
+-keep class com.riddhiramansarkar.appstore.blocker.com.model.** { *; }
+-keepclassmembers class com.riddhiramansarkar.appstore.blocker.com.model.** { *; }
+
+# Keep ViewModels and their constructors for reflection
+-keep class com.riddhiramansarkar.appstore.blocker.com.viewmodel.** { *; }
+-keepclassmembers class com.riddhiramansarkar.appstore.blocker.com.viewmodel.** {
+    public <init>(...);
+    public <init>(android.app.Application);
+}
+-keep class * extends androidx.lifecycle.ViewModel {
+    public <init>(...);
+    public <init>(android.app.Application);
+}
