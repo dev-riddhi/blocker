@@ -54,18 +54,18 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun toggleAppFilter(packageName: String, isFiltered: Boolean) {
         viewModelScope.launch {
             val current = settingsRepository.getSettingsDirect()
-            val excluded = current.excludedApps
+            val included = current.includedApps
                 .split(",")
                 .map { it.trim() }
                 .filter { it.isNotEmpty() }
                 .toMutableSet()
             if (isFiltered) {
-                excluded.remove(packageName)
+                included.add(packageName)
             } else {
-                excluded.add(packageName)
+                included.remove(packageName)
             }
             db.userSettingsDao().insertOrUpdate(
-                current.copy(excludedApps = excluded.joinToString(","))
+                current.copy(includedApps = included.joinToString(","))
             )
         }
     }

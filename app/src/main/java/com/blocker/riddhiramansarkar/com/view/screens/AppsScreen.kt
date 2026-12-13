@@ -59,8 +59,8 @@ fun AppsScreen(
 ) {
     val context = LocalContext.current
     val settings by viewModel.userSettings.collectAsState()
-    val excludedSet = remember(settings.excludedApps) {
-        settings.excludedApps.split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+    val includedSet = remember(settings.includedApps) {
+        settings.includedApps.split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
     }
 
     var searchQuery by remember { mutableStateOf("") }
@@ -134,7 +134,7 @@ fun AppsScreen(
         }
 
         items(filteredApps, key = { it.packageName }) { app ->
-            val isFiltered = !excludedSet.contains(app.packageName)
+            val isFiltered = includedSet.contains(app.packageName)
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(

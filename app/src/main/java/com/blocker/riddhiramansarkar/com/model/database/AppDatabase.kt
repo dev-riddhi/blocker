@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
         UserSettingsEntity::class,
         CustomRuleEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

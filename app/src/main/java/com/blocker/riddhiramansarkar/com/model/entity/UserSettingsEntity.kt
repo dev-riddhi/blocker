@@ -13,6 +13,6 @@ data class UserSettingsEntity(
     val customDns: String = "1.1.1.1",
     val autoStartOnBoot: Boolean = false,
     val showNotification: Boolean = true,
-    val excludedApps: String = "",
+    val includedApps: String = "",
     val widgetOpacity: Float = 1.0f
 )

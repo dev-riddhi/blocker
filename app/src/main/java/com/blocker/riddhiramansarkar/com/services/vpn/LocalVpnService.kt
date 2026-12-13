@@ -113,16 +113,23 @@ class LocalVpnService : VpnService() {
                     .setMtu(1500)
                     .setBlocking(false)
 
-                settings.excludedApps
+                val allowedApps = settings.includedApps
                     .split(",")
                     .map { it.trim() }
                     .filter { it.isNotEmpty() }
-                    .forEach { pkg ->
+                if (allowedApps.isEmpty()) {
+                    try {
+                        builder.addAllowedApplication(packageName)
+                    } catch (_: Throwable) {
+                    }
+                } else {
+                    allowedApps.forEach { pkg ->
                         try {
-                            builder.addDisallowedApplication(pkg)
+                            builder.addAllowedApplication(pkg)
                         } catch (_: Throwable) {
                         }
                     }
+                }
 
                 vpnInterface = builder.establish()
                 if (vpnInterface == null) {
